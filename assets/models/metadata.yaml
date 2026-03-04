@@ -1,0 +1,21 @@
+runtime: tflite
+precision: float
+tool_versions:
+  qairt: 2.43.0.260127150333_193827
+  tflite: 2.17.0
+model_files:
+  face_det_lite.tflite:
+    inputs:
+      input:
+        shape: [1, 480, 640, 1]
+        dtype: float32
+    outputs:
+      heatmap:
+        shape: [1, 60, 80, 1]
+        dtype: float32
+      bbox:
+        shape: [1, 60, 80, 4]
+        dtype: float32
+      landmark:
+        shape: [1, 60, 80, 10]
+        dtype: float32
